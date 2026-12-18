@@ -1,0 +1,30 @@
+# 2026 年，白天（北京时间上午）在搬瓦工 20G KVM PROMO 测试机（洛杉矶 DC2 AO）上运行 bash bench.sh 的原样输出
+
+## 机器
+CPU 型号：Intel Xeon Processor (SierraForest)
+核数：2
+内存（MB）：1019
+硬盘：19G，已用 1.3G
+系统：AlmaLinux 9.7 (Moss Jungle Cat)，内核 5.14.0-611.55.1.el9_7.x86_64
+sysbench：sysbench 1.0.20；fio：fio-3.35
+
+## CPU（sysbench cpu，质数上限 20000，各 30 秒）
+线程 1：224.81 次/秒
+线程 2：419.34 次/秒
+
+## 内存（sysbench memory，1K 块，写 10 GB）
+10240.00 MiB transferred (2522.90 MiB/sec)
+
+## 硬盘（fio，直接读写，1 GB 测试文件，各 30 秒）
+4K随机读： 182.0 MB/s， 46589 IOPS
+4K随机写： 114.7 MB/s， 29357 IOPS
+1M顺序读： 4688.2 MB/s， 4688 IOPS
+1M顺序写： 2137.0 MB/s， 2137 IOPS
+测试文件已删除：是
+
+## 下载速度（从各地公开测速文件下 100MB，单线程，最多 30 秒）
+洛杉矶：HTTP 200，下了 100.0 MB，用时 1.1 秒，平均 87.3 MB/s
+新泽西：HTTP 200，下了 33.3 MB，用时 30.0 秒，平均 1.1 MB/s
+法兰克福：HTTP 200，下了 100.0 MB，用时 8.6 秒，平均 11.6 MB/s
+东京：HTTP 200，下了 58.5 MB，用时 30.0 秒，平均 1.9 MB/s
+新加坡：HTTP 200，下了 12.8 MB，用时 30.0 秒，平均 0.4 MB/s
